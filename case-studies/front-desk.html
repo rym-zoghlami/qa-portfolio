@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front desk check-in / check-out – Case study · Rim Zoghlami</title>
+<meta name="description" content="QA case study: risk-based confirmation testing of a hotel front-desk module before a release, with multi-user scenarios.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mono">RZ</span>Rim Zoghlami</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Case studies</a>
+      <a href="../index.html#automation">Automation</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="cs-hero band">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All case studies</a></div>
+    <p class="eyebrow">Case study 2 · Web</p>
+    <h1>Front desk check-in / check-out: risk-based testing before a release</h1>
+    <p class="lead">The release was close and the test plan was far too big to run in full. Instead of running half of it, I picked the cases that could hurt guests and the hotel most, ran them end to end with two desks at the same time, and gave the team a clear picture of what really worked.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>QA, front ↔ back</dd></div>
+      <div><dt>Approach</dt><dd>Risk-based, multi-user</dd></div>
+      <div><dt>Scope</dt><dd>Critical cases, 4 groups</dd></div>
+      <div><dt>Tools</dt><dd>Browser DevTools, API, ClickUp</dd></div>
+    </dl>
+    <p class="anon">🔒 Anonymised: no product names, internal URLs, accounts, code or company data are shown.</p>
+  </div>
+</div>
+
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#context">Context</a>
+    <a href="#selection">Risk-based selection</a>
+    <a href="#multiuser">Two desks at once</a>
+    <a href="#results">Results</a>
+    <a href="#findings">Key findings</a>
+    <a href="#learned">What I learned</a>
+  </nav>
+
+  <article class="prose">
+    <h2 id="context">Context</h2>
+    <p>The reception module covers the whole stay: identity capture, payment and deposit, room assignment, key cards, advance check-in, multi-room bookings, and departure with invoicing. Mistakes here cost money (lost charges, wrong invoices) or put guests in the wrong room.</p>
+
+    <h2 id="selection">Risk-based selection</h2>
+    <p>From the full plan, I kept a case only if all three were true:</p>
+    <ul>
+      <li><strong>Priority 1</strong>: a failure blocks a guest or loses money</li>
+      <li><strong>Visible on the front end</strong>: a desk agent would meet it</li>
+      <li><strong>Runnable on the shared dev environment</strong>: no special hardware, no clock change</li>
+    </ul>
+    <p>Cases that did not qualify were listed by name with the reason, so nothing was dropped silently. That left the critical cases in four groups:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Focus</th><th class="num">Cases</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Core arrival and departure</td><td class="num">15</td></tr>
+          <tr><td>B</td><td>Advance check-in and permissions</td><td class="num">15</td></tr>
+          <tr><td>C</td><td>Cross-module: POS charges, housekeeping, keys</td><td class="num">10</td></tr>
+          <tr><td>D</td><td>Front ↔ back consistency and security</td><td class="num">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="multiuser">Two desks at once</h2>
+    <p>Real receptions have several agents. I ran two browser sessions with different users and roles to test what single-user testing cannot see:</p>
+    <ul>
+      <li>Two desks claiming <strong>the same room</strong> at the same moment</li>
+      <li>Two desks opening <strong>the same guest's check-in</strong>: who wins, what does the other one see?</li>
+      <li>One agent able to <strong>change another agent's check-in in progress</strong></li>
+    </ul>
+    <p>For each step I compared the screen with the API response and the stored state. This separates <em>"the server is right but the screen is wrong"</em> from real logic bugs, so each issue goes to the right team.</p>
+
+    <h2 id="results">Results</h2>
+    <p>I reported every case in one of four clear outcomes, so the team knew exactly where to act:</p>
+    <ul>
+      <li><strong>✓ Pass</strong>: works end to end, screen and server agree</li>
+      <li><strong>◐ Partial</strong>: the server is right, but the screen is wrong or missing something</li>
+      <li><strong>✕ Fail</strong>: a real logic bug</li>
+      <li><strong>⊘ Blocked</strong>: cannot be tested yet, with the reason (environment not configured)</li>
+    </ul>
+    <div class="kpis">
+      <div class="kpi words"><b>Every bug typed</b><span>Front-end / Back-end / both, so it reached the right developer</span></div>
+      <div class="kpi words"><b>One root cause</b><span>all blocked cases traced to a single configuration gap</span></div>
+      <div class="kpi words"><b>Clear picture</b><span>what really worked, what did not, and what was blocked</span></div>
+    </div>
+    <div class="callout"><p><strong>"Partial" is a result, not a shrug.</strong> In 18 cases the back-end did the right thing but the screen did not show it, or showed it wrongly. Reporting them as partial told the team the fix was on the front end, not in the business logic.</p></div>
+
+    <h2 id="findings">Key findings</h2>
+    <ul>
+      <li><strong>A restaurant charge to the room was lost silently</strong> when the guest checked in. Money was lost with no error anywhere.</li>
+      <li><strong>A desk agent could change another agent's check-in in progress</strong>, with no warning and no takeover step.</li>
+      <li><strong>Guests on advance check-in could not be checked out</strong>: a dead end at departure.</li>
+      <li><strong>Key cards could be issued before check-in was completed.</strong></li>
+      <li>The security case (injection in guest fields) <strong>passed</strong>: input was stored and shown safely.</li>
+      <li>The 10 blocked cases all came from finance not being set up on the dev environment. I raised it as <strong>one blocking issue</strong> instead of 10 symptoms.</li>
+    </ul>
+
+    <h2 id="learned">What I learned</h2>
+    <ul>
+      <li>When time is short, a small, well-chosen set gives a better release decision than a big plan run halfway.</li>
+      <li>Multi-user testing finds the bugs that matter most in a shared workplace, and single-user testing never sees them.</li>
+      <li>Grouping symptoms under one root cause respects the developers' time and gets things unblocked faster.</li>
+    </ul>
+
+    <div class="next-case">
+      <a href="hotel-staff-app.html"><small>Previous</small>← Offline-first app for hotel staff</a>
+      <a href="smart-metering.html" style="text-align:right"><small>Next case study</small>Smart Metering validation →</a>
+    </div>
+  </article>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Rim Zoghlami</span><a href="../index.html#contact">Contact</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Metering &amp; PLC networks – Case study · Rim Zoghlami</title>
+<meta name="description" content="QA case study in the energy sector: validation of smart meters and power-line communication (PLC) networks, with regression automation in Python, Selenium and Robot Framework.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mono">RZ</span>Rim Zoghlami</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Case studies</a>
+      <a href="../index.html#automation">Automation</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="cs-hero band">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All case studies</a></div>
+    <p class="eyebrow">Case study 3 · Energy &amp; industrial networks</p>
+    <h1>Smart Metering &amp; PLC networks: validation and test automation</h1>
+    <p class="lead">This is a different world from web apps: smart meters that send their data over the electrical grid itself, through power-line communication (PLC). I validated Smart Metering solutions and tested the PLC networks they rely on. I also automated the regression tests and the test bench, so they could keep up with the releases.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Validation &amp; automation engineer</dd></div>
+      <div><dt>Period</dt><dd>2022 – 2023 (+ 2020 internship)</dd></div>
+      <div><dt>Domain</dt><dd>Energy · Smart Metering · PLC networks</dd></div>
+      <div><dt>Tools</dt><dd>Python, Selenium, Robot Framework, Qt</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#context">Context</a>
+    <a href="#plc">Testing PLC networks</a>
+    <a href="#bench">The test bench</a>
+    <a href="#automation">Regression automation</a>
+    <a href="#campaigns">Test campaigns</a>
+    <a href="#learned">What I learned</a>
+    <a href="#demo">See it in code</a>
+  </nav>
+
+  <article class="prose">
+    <h2 id="context">Context</h2>
+    <p>A Smart Metering solution is a chain: <strong>meters</strong> in homes and buildings, a <strong>PLC network</strong> that carries their data over the power lines, and the <strong>software</strong> that collects, configures and reads them. A defect anywhere in that chain shows up in the field: lost readings, site visits, wrong energy bills.</p>
+    <div class="layers" role="list">
+      <div class="layer" role="listitem"><span class="tag">Device</span><h4>Smart meters</h4><p>Measure consumption and talk to the network.</p></div>
+      <div class="layer" role="listitem"><span class="tag">Network</span><h4>PLC communication</h4><p>Data sent over the electrical grid itself, with noise and changing topology.</p></div>
+      <div class="layer" role="listitem"><span class="tag">Software</span><h4>Head-end system</h4><p>Collects readings, configures meters, feeds other systems.</p></div>
+    </div>
+    <p>I worked on validation across several Agile projects, on complex industrial systems with several releases per year.</p>
+
+    <h2 id="plc">Testing PLC networks</h2>
+    <p>Power lines were not designed to carry data. On a PLC network, the quality of communication depends on things a web tester never meets:</p>
+    <ul>
+      <li><strong>Electrical noise</strong> from appliances and equipment on the same lines</li>
+      <li><strong>Network topology</strong>: how many meters, how far apart, through which paths</li>
+      <li><strong>Changes over time</strong>: a topology that changes while the system is running</li>
+    </ul>
+    <div class="callout"><p><strong>The testing question:</strong> do the meters keep communicating reliably, and with acceptable performance, when the noise rises and the topology changes? You cannot answer that with a few manual checks. You need a bench that reproduces those conditions on demand, again and again.</p></div>
+
+    <h2 id="bench">The test bench (end-of-studies internship)</h2>
+    <p>I built the tooling that made PLC performance testing repeatable:</p>
+    <ul>
+      <li>A system that <strong>configures the PLC network topology dynamically</strong>, so different network layouts could be tested without manual rewiring</li>
+      <li><strong>Noise injection</strong> on the network, to measure communication performance under degraded conditions</li>
+      <li><strong>Automated bench setup</strong>, so a test campaign starts from a known state every time</li>
+      <li>A <strong>Qt/Python GUI</strong> to drive the bench, so the team could run scenarios without writing scripts</li>
+    </ul>
+
+    <h2 id="automation">Regression automation</h2>
+    <p>On the software side, I automated the non-regression tests in <strong>Python, Selenium WebDriver and Robot Framework</strong>, and designed them as a framework other testers could extend:</p>
+    <div class="layers" role="list">
+      <div class="layer" role="listitem"><span class="tag">Layer 1</span><h4>Test suites</h4><p>Readable Robot Framework tests: what is checked, in business words.</p></div>
+      <div class="layer" role="listitem"><span class="tag">Layer 2</span><h4>Keywords</h4><p>Reusable keywords shared across projects.</p></div>
+      <div class="layer" role="listitem"><span class="tag">Layer 3</span><h4>Libraries</h4><p>Python and Selenium code for the UI, the data and the logs.</p></div>
+    </div>
+    <p>When something below changed, one library changed and the business tests stayed the same. That is what keeps regression automation alive across releases. My <a href="https://github.com/rym-zoghlami/robot-framework-tests">Robot Framework project</a> uses the same structure on a public demo site.</p>
+
+    <h2 id="campaigns">Test campaigns</h2>
+    <ul>
+      <li><strong>Requirements analysis</strong> to check testability and coverage before test design</li>
+      <li>Functional, end-to-end and <strong>performance</strong> campaigns</li>
+      <li>Analysis of results and <strong>logs</strong>, the main evidence on industrial systems</li>
+      <li>Test reports and defect follow-up with several Agile teams</li>
+    </ul>
+
+    <h2 id="learned">What I learned</h2>
+    <ul>
+      <li><strong>Reproduce the field in the lab.</strong> Noise and topology are test inputs like any other: if you can control them, you can test them.</li>
+      <li>Maintainable automation is a software project: design and layering matter as much as the tests.</li>
+      <li>On hardware-heavy systems, good log analysis is half of the testing.</li>
+      <li>Making a bench easy to drive (a GUI) multiplies how often the team actually uses it.</li>
+    </ul>
+
+    <h2 id="demo">See it in code</h2>
+    <p>This work is confidential, so I rebuilt the domain from scratch in a public project: <strong>smart-metering-plc-tests</strong> (code coming soon on my GitHub). It contains my own simplified simulator (smart meters, a noisy multi-hop PLC mesh, a data concentrator) and bench-style Robot Framework tests:</p>
+    <ul>
+      <li><strong>Noise sweep</strong> from 0 to 30 dB, with thresholds measured over 20 random seeds</li>
+      <li><strong>Topology changes</strong>: a relay meter disappears, a meter moves, a line exceeds the hop limit</li>
+      <li><strong>Data integrity</strong>: CRC on frames, an energy index that must never go down, duplicates stored once</li>
+      <li>A <strong>mutation check</strong>: break a safety rule on purpose, and the tests must fail</li>
+    </ul>
+    <div class="kpis">
+      <div class="kpi"><b>29</b><span>automated tests (14 Robot + 15 Pytest), all passing</span></div>
+      <div class="kpi"><b>3 / 3</b><span>mutants caught by the tests</span></div>
+      <div class="kpi"><b>16</b><span>documented test cases, 14 automated</span></div>
+    </div>
+
+    <div class="next-case">
+      <a href="front-desk.html"><small>Previous</small>← Front desk: check-in / check-out</a>
+      <a href="../index.html#automation" style="text-align:right"><small>Next</small>Automation projects →</a>
+    </div>
+  </article>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Rim Zoghlami</span><a href="../index.html#contact">Contact</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

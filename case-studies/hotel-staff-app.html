@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline-first app for hotel staff – Case study · Rim Zoghlami</title>
+<meta name="description" content="QA case study: testing an offline-first Android app for hotel staff as the sole QA, with the offline queue tested at three levels.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mono">RZ</span>Rim Zoghlami</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Case studies</a>
+      <a href="../index.html#automation">Automation</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="cs-hero band">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All case studies</a></div>
+    <p class="eyebrow">Case study 1 · Mobile</p>
+    <h1>Testing an offline-first Android app for hotel staff</h1>
+    <p class="lead">Housekeepers, supervisors and F&amp;B staff must be able to work a whole shift without network. I was the only QA on the app. I tested what the user sees, what the phone stores and what the server records, and found the bugs hidden between those three.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Sole mobile QA</dd></div>
+      <div><dt>Period</dt><dd>Oct – Dec 2026</dd></div>
+      <div><dt>Platform</dt><dd>Android (Flutter) + REST API</dd></div>
+      <div><dt>Tools</dt><dd>adb, Postman, Appium, ClickUp</dd></div>
+    </dl>
+    <p class="anon">🔒 Anonymised: no product names, internal URLs, accounts, code or company data are shown.</p>
+  </div>
+</div>
+
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#context">Context</a>
+    <a href="#approach">Approach</a>
+    <a href="#three-levels">Three levels</a>
+    <a href="#results">Results</a>
+    <a href="#examples">Kinds of defects</a>
+    <a href="#automation">Automation</a>
+    <a href="#learned">What I learned</a>
+  </nav>
+
+  <article class="prose">
+    <h2 id="context">Context</h2>
+    <p>The app talks to an on-site "smart box" and a cloud back-end. When the network drops, every action (start a task, finish a room, report a fault with a photo) is queued on the phone and synced later. The specification was a long scenario document of about 20 parts: business rules, negative tests and compliance rules (audit trail, guest privacy, Do-Not-Disturb, lost-and-found custody).</p>
+    <p>My job was to answer one question for each build: <strong>can staff trust this app for a whole shift?</strong></p>
+
+    <h2 id="approach">Approach: test where the risk is</h2>
+    <p>I turned the specification into scenarios and a <strong>traceability matrix</strong> (spec part → scenario → result → bug), then ranked the risks:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Risk</th><th>How I tested it</th></tr></thead>
+        <tbody>
+          <tr><td>The offline queue loses or corrupts work</td><td>Airplane mode, long outages (14 min+), app killed, power saving, then reconnect; compare the phone's queue with the server</td></tr>
+          <tr><td>The session expires in the middle of a shift</td><td>Idle past the token lifetime, revoked sessions, stale cookies and CSRF tokens; reproduced at API level to separate client from server</td></tr>
+          <tr><td>A rule is enforced only in the UI</td><td>The same action sent straight to the API with a low-privilege session</td></tr>
+          <tr><td>The wrong role can act</td><td>4 roles × each sensitive action</td></tr>
+          <tr><td>Staff are shown the wrong thing</td><td>Banners, empty states, raw errors, time zones, currency, translations</td></tr>
+          <tr><td>Accessibility</td><td>Screen-reader labels, contrast, touch-target size</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="three-levels">Three levels for every offline test</h2>
+    <p>An offline-first app can look perfect on screen while the data underneath is wrong. Every scenario was checked at three levels:</p>
+    <div class="layers" role="list">
+      <div class="layer" role="listitem"><span class="tag">Level 1</span><h4>Screen</h4><p>What the user sees: banners, timers, the "waiting" count, error messages.</p></div>
+      <div class="layer" role="listitem"><span class="tag">Level 2</span><h4>Phone's queue</h4><p>Exported from the device: queued actions, retry count, last error, photos waiting.</p></div>
+      <div class="layer" role="listitem"><span class="tag">Level 3</span><h4>Server</h4><p>API state and audit log: what was really saved, when, and by whom.</p></div>
+    </div>
+    <div class="callout"><p><strong>Why it mattered:</strong> in one case the screen said "1 change waiting" and the network looked fine. The phone's queue showed every write failing with the same error, two retries each, and nothing reached the server. Without level 2 this would have been closed as "cannot reproduce".</p></div>
+
+    <h2 id="results">Results</h2>
+    <div class="kpis">
+      <div class="kpi words"><b>Every bug</b><span>reported with steps, evidence and spec reference</span></div>
+      <div class="kpi words"><b>High risks first</b><span>data loss, security and guest privacy found before release</span></div>
+      <div class="kpi words"><b>Each build</b><span>regression-tested on a real device</span></div>
+    </div>
+    <ul>
+      <li>Every bug labelled <strong>Front-end, Back-end or both</strong>, so it went to the right developer the first time.</li>
+      <li>Many reports included the likely root cause. Several of those notes became the actual fix.</li>
+      <li>A bug was closed only after a retest on a new build, with screenshots and the server state as proof.</li>
+    </ul>
+
+    <h2 id="examples">Kinds of defects found</h2>
+    <p>Details stay confidential. These are the families of defects this approach brought out:</p>
+    <ul>
+      <li><strong>Time and traceability:</strong> actions done offline recorded with the wrong time, so durations and reports were off.</li>
+      <li><strong>Business rules enforced only in the UI:</strong> rules the screen respected, but that the API did not.</li>
+      <li><strong>Session and recovery:</strong> what happens to queued work when a session ends in the middle of a shift.</li>
+      <li><strong>Data loss:</strong> recovery paths that silently deleted work the user had not synced yet.</li>
+    </ul>
+    <p>To see how I write a bug report, read <a href="https://github.com/rym-zoghlami/qa-portfolio/blob/main/samples/bug-reports.md">my sample bug reports →</a> (found on public demo applications).</p>
+
+    <h2 id="automation">Automation</h2>
+    <p>Once a flow was stable, I automated it with <strong>Appium and WebdriverIO (JavaScript)</strong> on the real APK. Tests create their own data, tagged <code>[AUTO]</code>, so the shared dev environment never runs into old or other people's records. The mobile project in this portfolio (code coming soon) uses the same pattern on a public demo app.</p>
+
+    <h2 id="learned">What I learned</h2>
+    <ul>
+      <li><strong>Test below the screen.</strong> For offline-first apps, the phone's own storage is a test oracle, not a black box.</li>
+      <li><strong>"The UI doesn't allow it" is not a control.</strong> Every business rule must also hold at the API.</li>
+      <li><strong>A root cause saves days.</strong> Isolating client from server with a few API calls turned vague bugs into quick fixes.</li>
+    </ul>
+
+    <div class="next-case">
+      <a href="../index.html#work"><small>Back to</small>All case studies</a>
+      <a href="front-desk.html" style="text-align:right"><small>Next case study</small>Front desk: check-in / check-out →</a>
+    </div>
+  </article>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Rim Zoghlami</span><a href="../index.html#contact">Contact</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

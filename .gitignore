@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env
+web-e2e/cypress/screenshots/
+web-e2e/cypress/videos/
+mobile-e2e/apps/*.apk
+mobile-e2e/screenshots/*.png
+results/
