@@ -28,7 +28,7 @@ HTTP/1.1 200 OK
 **Impact:** message ids appear to be small sequential numbers, so the contact details of every guest who wrote to the hotel can be collected by counting from 1. This is a personal-data leak (GDPR).
 **Note:** I read only the message my own test created; I did not try other ids.
 **Suggested fix:** require the admin session on `GET /api/message/{id}`, as is already done for the message list.
-**Evidence / test:** automated in bdd-security-tests (code coming soon), scenario *"A guest's personal data is not readable without a session"*.
+**Evidence / test:** automated in [bdd-security-tests](https://github.com/rym-zoghlami/bdd-security-tests), scenario *"A guest's personal data is not readable without a session"*.
 
 ---
 
@@ -66,4 +66,4 @@ HTTP/1.1 200 OK
 
 **Expected:** `HttpOnly; Secure; SameSite=Strict` on the session cookie, and throttling or a temporary lockout after repeated failed logins.
 **Impact:** together, these make the admin account easier to take over (stolen cookie or password guessing).
-**Evidence / test:** cookie flags automated in bdd-security-tests (code coming soon) (`authentication.feature`).
+**Evidence / test:** cookie flags automated in [bdd-security-tests](https://github.com/rym-zoghlami/bdd-security-tests) (`authentication.feature`).
