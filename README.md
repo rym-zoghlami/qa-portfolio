@@ -25,7 +25,7 @@ ISTQB Foundation · A4Q Selenium Tester (90 %) · Scrum Master
 | Repository | Stack | What it shows |
 |---|---|---|
 | api-testing-postman *(coming soon)* | Postman + Newman | CRUD, auth, negative and contract tests on a hotel booking API, self-cleaning test data |
-| cypress-e2e-tests *(coming soon)* | Cypress (JS) | Page objects, fixtures, data-driven negative tests, `cy.session` |
+| [cypress-e2e-tests](https://github.com/rym-zoghlami/cypress-e2e-tests) | Cypress (JS) | Page objects, fixtures, data-driven negative tests, `cy.session` |
 | [smart-metering-plc-tests](https://github.com/rym-zoghlami/smart-metering-plc-tests) | Robot Framework + Pytest | Energy domain: my own PLC mesh simulator, noise sweep, topology changes, CRC and index checks, mutation check |
 | [robot-framework-tests](https://github.com/rym-zoghlami/robot-framework-tests) | Robot Framework + Selenium + Requests | UI, API and cross-layer price checks on a hotel site, page objects, data-driven boundary tests |
 | [bdd-security-tests](https://github.com/rym-zoghlami/bdd-security-tests) | Cucumber (Gherkin) | BDD functional scenarios + OWASP-based security checks, 7 real findings tracked as `@known-issue` |
