@@ -99,8 +99,30 @@
     <div class="cases">
       <a class="case c1" href="case-studies/hotel-staff-app.html">
         <span class="case-top"></span>
+        <div class="illu">
+          <svg class="off-illu" viewBox="0 0 320 150" role="img" aria-label="Illustration: with no network the app queues actions on the phone; when the network comes back the queue is sent to the server and each item turns green.">
+            <rect class="phone" x="40" y="10" width="78" height="130" rx="13"/>
+            <rect class="notch" x="68" y="16" width="22" height="4" rx="2"/>
+            <text class="lbl" x="51" y="36">queue</text>
+            <g class="qi"><rect x="50" y="44" width="58" height="18" rx="4"/><circle cx="59" cy="53" r="4"><animate attributeName="fill" values="#f2c14e;#f2c14e;#2fbf71;#2fbf71" keyTimes="0;0.66;0.67;1" dur="7s" repeatCount="indefinite"/></circle><path d="M68 51 h32 M68 56 h22"/></g>
+            <g class="qi"><rect x="50" y="68" width="58" height="18" rx="4"/><circle cx="59" cy="77" r="4"><animate attributeName="fill" values="#f2c14e;#f2c14e;#2fbf71;#2fbf71" keyTimes="0;0.75;0.76;1" dur="7s" repeatCount="indefinite"/></circle><path d="M68 75 h28 M68 80 h18"/></g>
+            <g class="qi"><rect x="50" y="92" width="58" height="18" rx="4"/><circle cx="59" cy="101" r="4"><animate attributeName="fill" values="#f2c14e;#f2c14e;#2fbf71;#2fbf71" keyTimes="0;0.84;0.85;1" dur="7s" repeatCount="indefinite"/></circle><path d="M68 99 h30 M68 104 h20"/></g>
+            <path class="wire" d="M124 76 H226"/>
+            <g class="wifi-off" transform="translate(175 60)"><path d="M-14 -4 a20 20 0 0 1 28 0 M-9 1 a13 13 0 0 1 18 0"/><circle cy="7" r="2.2"/><path class="slash" d="M-13 10 L13 -12"/>
+              <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.52;0.97;1" dur="7s" repeatCount="indefinite"/></g>
+            <g class="wifi-on" opacity="0" transform="translate(175 60)"><path d="M-14 -4 a20 20 0 0 1 28 0 M-9 1 a13 13 0 0 1 18 0"/><circle cy="7" r="2.2"/>
+              <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.52;0.97;1" dur="7s" repeatCount="indefinite"/></g>
+            <text class="lbl st-off" x="175" y="98" text-anchor="middle">offline<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.52;0.97;1" dur="7s" repeatCount="indefinite"/></text>
+            <text class="lbl st-on" x="175" y="98" text-anchor="middle" opacity="0">back online<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.52;0.97;1" dur="7s" repeatCount="indefinite"/></text>
+            <rect class="pkt" x="-5" y="-4" width="10" height="8" rx="2" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M118 76 H228" keyPoints="0;0;1;1" keyTimes="0;0.55;0.66;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.549;0.55;0.65;0.66;1" dur="7s" repeatCount="indefinite"/></rect>
+            <rect class="pkt" x="-5" y="-4" width="10" height="8" rx="2" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M118 76 H228" keyPoints="0;0;1;1" keyTimes="0;0.64;0.75;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.639;0.64;0.74;0.75;1" dur="7s" repeatCount="indefinite"/></rect>
+            <rect class="pkt" x="-5" y="-4" width="10" height="8" rx="2" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M118 76 H228" keyPoints="0;0;1;1" keyTimes="0;0.73;0.84;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.729;0.73;0.83;0.84;1" dur="7s" repeatCount="indefinite"/></rect>
+            <g class="server"><path d="M236 60 a14 14 0 0 1 26 -8 a12 12 0 0 1 22 8 a10 10 0 0 1 -2 20 h-44 a10 10 0 0 1 -2 -20z"/><text x="258" y="73" text-anchor="middle">API</text></g>
+            <g class="db"><ellipse cx="258" cy="104" rx="16" ry="5"/><path d="M242 104 v18 a16 5 0 0 0 32 0 v-18"/><path d="M242 113 a16 5 0 0 0 32 0"/></g>
+            <text class="lbl" x="258" y="142" text-anchor="middle">no data lost</text>
+          </svg>
+        </div>
         <div class="case-body">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
           <span class="kicker">Hospitality-tech · Android · 2026</span>
           <h3>Offline-first app for hotel staff</h3>
           <p>The only QA on an app that must work a whole shift without network. I tested the offline queue at three levels and found data-loss and privacy bugs hidden behind a green UI.</p>
@@ -110,8 +132,25 @@
       </a>
       <a class="case c2" href="case-studies/front-desk.html">
         <span class="case-top"></span>
+        <div class="illu">
+          <svg class="race-illu" viewBox="0 0 320 150" role="img" aria-label="Illustration: two receptionists book the same room in the same second; the server accepts one booking and refuses the other with a conflict.">
+            <text class="lbl" x="160" y="14" text-anchor="middle">same second · same room</text>
+            <g class="user" transform="translate(40 42)"><circle cy="-8" r="8"/><path d="M-14 16 a14 13 0 0 1 28 0z"/><text class="lbl" x="0" y="32" text-anchor="middle">user A</text></g>
+            <g class="user" transform="translate(40 112)"><circle cy="-8" r="8"/><path d="M-14 16 a14 13 0 0 1 28 0z"/><text class="lbl" x="0" y="32" text-anchor="middle">user B</text></g>
+            <path class="req" d="M62 40 C110 40 120 70 150 74"/>
+            <path class="req" d="M62 110 C110 110 120 82 150 78"/>
+            <circle class="pulse" r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M62 40 C110 40 120 70 150 74" keyPoints="0;1;1" keyTimes="0;0.3;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.31;0.98;1" dur="5s" repeatCount="indefinite"/></circle>
+            <circle class="pulse" r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M62 110 C110 110 120 82 150 78" keyPoints="0;1;1" keyTimes="0;0.3;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.31;0.98;1" dur="5s" repeatCount="indefinite"/></circle>
+            <g class="room"><rect x="150" y="48" width="56" height="56" rx="8"/><path d="M162 86 v-10 h32 v10 M162 80 h32 M166 76 v-5 h8 v5"/><text x="178" y="66" text-anchor="middle">204</text></g>
+            <path class="bolt" d="M184 30 l-8 12 h7 l-5 11 l12 -15 h-7 l5 -8z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3;0.31;0.45;0.46;1" dur="5s" repeatCount="indefinite"/></path>
+            <path class="res" d="M206 66 C236 66 244 44 262 42"/>
+            <path class="res" d="M206 86 C236 86 244 108 262 110"/>
+            <g class="tag ok" transform="translate(286 42)" opacity="0"><rect x="-24" y="-11" width="48" height="22" rx="5"/><text y="4" text-anchor="middle">200 ✓</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.47;0.5;0.95;1" dur="5s" repeatCount="indefinite"/></g>
+            <g class="tag ko" transform="translate(286 110)" opacity="0"><rect x="-24" y="-11" width="48" height="22" rx="5"/><text y="4" text-anchor="middle">409 ✕</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.52;0.55;0.95;1" dur="5s" repeatCount="indefinite"/></g>
+            <text class="lbl" x="286" y="80" text-anchor="middle">one wins</text>
+          </svg>
+        </div>
         <div class="case-body">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg></span>
           <span class="kicker">Hospitality-tech · Web · 2026</span>
           <h3>Front desk: check-in / check-out</h3>
           <p>Release close, plan too big. I picked the critical cases by risk, ran multi-user race scenarios and told "server right, screen wrong" apart from logic bugs.</p>
@@ -121,8 +160,36 @@
       </a>
       <a class="case c3" href="case-studies/smart-metering.html">
         <span class="case-top"></span>
+        <div class="illu">
+          <svg class="plc-illu" viewBox="0 0 320 150" role="img" aria-label="Illustration: a data concentrator reads smart meters over a power-line mesh; the signal hops through relays and goes around a noisy link.">
+            <g class="links">
+              <path d="M52 75 L104 44"/><path d="M52 75 L104 106"/>
+              <path d="M126 40 L179 32"/><path d="M126 44 L184 86"/><path d="M126 106 L184 94"/>
+              <path d="M201 32 L259 52"/><path d="M206 88 L259 58"/><path d="M206 94 L254 116"/>
+              <path class="noisy" d="M126 110 L254 122"/>
+            </g>
+            <path class="noise" d="M171 116 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -6"/>
+            <text class="lbl noise-lbl" x="174" y="140">noise ✕</text>
+            <g class="dc">
+              <path class="antenna" d="M37 58 V46 M33 49 Q37 43 41 49"/>
+              <rect x="22" y="58" width="30" height="34" rx="5"/>
+              <text x="37" y="80" text-anchor="middle">DC</text>
+            </g>
+            <g class="meter" transform="translate(104 30)"><rect width="22" height="26" rx="4"/><rect class="scr" x="4" y="5" width="14" height="7" rx="1.5"/><circle cx="11" cy="19" r="2"/></g>
+            <g class="meter" transform="translate(104 94)"><rect width="22" height="26" rx="4"/><rect class="scr" x="4" y="5" width="14" height="7" rx="1.5"/><circle cx="11" cy="19" r="2"/></g>
+            <g class="meter" transform="translate(179 18)"><rect width="22" height="26" rx="4"/><rect class="scr" x="4" y="5" width="14" height="7" rx="1.5"/><circle cx="11" cy="19" r="2"/></g>
+            <g class="meter" transform="translate(184 77)"><rect width="22" height="26" rx="4"/><rect class="scr" x="4" y="5" width="14" height="7" rx="1.5"/><circle cx="11" cy="19" r="2"/></g>
+            <g class="meter" transform="translate(259 42)"><rect width="22" height="26" rx="4"/><rect class="scr" x="4" y="5" width="14" height="7" rx="1.5"/><circle cx="11" cy="19" r="2"/></g>
+            <g class="meter" transform="translate(254 106)"><rect width="22" height="26" rx="4"/><rect class="scr" x="4" y="5" width="14" height="7" rx="1.5"/><circle cx="11" cy="19" r="2"/></g>
+            <text class="lbl" x="139" y="66">hop 1</text>
+            <text class="lbl" x="218" y="64">hop 2</text>
+            <g class="ok" transform="translate(284 40)"><circle r="7"/><path d="M-3 0 l2 2.5 l4 -5"/></g>
+            <g class="ok" transform="translate(280 104)"><circle r="7"/><path d="M-3 0 l2 2.5 l4 -5"/></g>
+            <circle class="pulse" r="4"><animateMotion dur="3.6s" repeatCount="indefinite" path="M52 75 L115 43 L195 90 L270 55"/></circle>
+            <circle class="pulse" r="4"><animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite" path="M52 75 L115 107 L195 90 L265 119"/></circle>
+          </svg>
+        </div>
         <div class="case-body">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
           <span class="kicker">Energy · Smart Metering &amp; PLC networks · 2020–2023</span>
           <h3>Smart Metering &amp; PLC network testing</h3>
           <p>Validation of smart meters and of their power-line (PLC) communication networks: regression automation in Python, Selenium and Robot Framework, and a test bench that changes network topology and injects noise.</p>
@@ -252,6 +319,21 @@
 <section aria-labelledby="how-h">
   <div class="wrap">
     <div class="section-head"><div><h2 id="how-h">How I work</h2><p>Six habits behind every project above.</p></div></div>
+    <div class="principles-cycle" aria-hidden="true">
+      <svg viewBox="0 0 1000 220">
+        <path class="track" d="M130 40 H870 A70 70 0 0 1 870 180 H130 A70 70 0 0 1 130 40 Z"/>
+        <g class="chev"><path d="M370 33 l9 7 l-9 7"/><path d="M620 33 l9 7 l-9 7"/><path d="M933 105 l7 9 l7 -9"/><path d="M630 173 l-9 7 l9 7"/><path d="M380 173 l-9 7 l9 7"/><path d="M53 115 l7 -9 l7 9"/></g>
+        <circle class="runner" r="7"><animateMotion dur="9s" repeatCount="indefinite" path="M130 40 H870 A70 70 0 0 1 870 180 H130 A70 70 0 0 1 130 40 Z"/></circle>
+        <g class="node" transform="translate(250 40)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">01</text><text class="nm" x="-28" y="5">Risk first</text></g>
+        <g class="node" transform="translate(500 40)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">02</text><text class="nm" x="-28" y="5">Test layers</text></g>
+        <g class="node" transform="translate(750 40)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">03</text><text class="nm" x="-28" y="5">Evidence</text></g>
+        <g class="node bug" transform="translate(750 180)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">✕</text><text class="nm" x="-28" y="5">Bug filed</text></g>
+        <g class="node" transform="translate(500 180)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">05</text><text class="nm" x="-28" y="5">Retest</text></g>
+        <g class="node pass" transform="translate(250 180)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">✓</text><text class="nm" x="-28" y="5">Validated</text></g>
+        <text class="mid" x="500" y="106" text-anchor="middle">every feature · every release</text>
+        <text class="mid sub" x="500" y="128" text-anchor="middle">↺ the loop restarts at the next release</text>
+      </svg>
+    </div>
     <div class="principles">
       <div class="principle"><span class="n">01</span><h3>Risk first</h3><p>I rank what can hurt users or the business, and test that first and deepest.</p></div>
       <div class="principle"><span class="n">02</span><h3>Check every layer</h3><p>UI, API and data. "The screen says OK" is not proof.</p></div>

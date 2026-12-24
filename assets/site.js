@@ -128,3 +128,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const t = document.querySelector('.run-time');
   if (t) addEventListener('load', () => { t.textContent = ` in ${(performance.now() / 1000).toFixed(2)} s`; });
 })();
+
+// Illustrations: stop SVG (SMIL) motion when the user asked for less motion.
+if (reduceMotion) document.querySelectorAll('.illu svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());

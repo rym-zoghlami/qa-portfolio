@@ -508,3 +508,71 @@ footer a{color:#a9c8ff}
 .brand .mono{background:linear-gradient(135deg,#c4b2ff,var(--pass));color:#1b1338;font-family:var(--mono)}
 .bug .fixed{color:#b45309}
 @media (prefers-color-scheme: dark){ .bug .fixed{color:#f2c14e} }
+
+/* illustrations (v3.2): thin technical line drawings in the theme colours */
+.illu{position:relative;padding:14px 16px 4px;background:
+  radial-gradient(rgba(117,101,194,.16) 1px,transparent 1px) 0 0/14px 14px,
+  linear-gradient(180deg,color-mix(in srgb,#c4b2ff 14%,var(--surface)),var(--surface));
+  border-bottom:1px solid var(--line)}
+.illu svg{display:block;width:100%;height:auto}
+.plc-illu .links path{fill:none;stroke:#9a8bd8;stroke-width:1.6;stroke-dasharray:4 4;animation:flow 1.6s linear infinite}
+.plc-illu .links path.noisy{stroke:var(--critical);opacity:.45;animation:none}
+.plc-illu .noise{fill:none;stroke:var(--critical);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:buzz .5s steps(2) infinite}
+.plc-illu .lbl{font:600 9px var(--mono);fill:var(--muted)}
+.plc-illu .noise-lbl{fill:var(--critical)}
+.plc-illu .dc rect{fill:#463a8a;stroke:#2a2150;stroke-width:1.5}
+.plc-illu .dc text{font:800 10px var(--mono);fill:#fff}
+.plc-illu .antenna{fill:none;stroke:#463a8a;stroke-width:1.8;stroke-linecap:round}
+.plc-illu .meter rect:first-child{fill:var(--surface);stroke:#7565c2;stroke-width:1.6}
+.plc-illu .meter .scr{fill:color-mix(in srgb,#c4b2ff 45%,var(--surface));stroke:none}
+.plc-illu .meter circle{fill:#7565c2}
+.plc-illu .ok circle{fill:var(--pass)}
+.plc-illu .ok path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plc-illu .pulse{fill:var(--pass);filter:drop-shadow(0 0 4px var(--pass))}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@keyframes buzz{50%{transform:translateY(1.5px)}}
+.plc-illu .noise{transform-box:fill-box}
+/* shared illustration bits */
+.illu .lbl{font:600 9px var(--mono);fill:var(--muted)}
+.illu .pulse{fill:var(--pass);filter:drop-shadow(0 0 4px var(--pass))}
+/* offline app */
+.off-illu .phone{fill:var(--surface);stroke:#7565c2;stroke-width:2}
+.off-illu .notch{fill:#c4b2ff}
+.off-illu .qi rect{fill:color-mix(in srgb,#c4b2ff 18%,var(--surface));stroke:#b9acec;stroke-width:1}
+.off-illu .qi path{stroke:#9a8bd8;stroke-width:2;stroke-linecap:round}
+.off-illu .wire{stroke:#9a8bd8;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.off-illu .wifi-off path,.off-illu .wifi-on path{fill:none;stroke-width:2.4;stroke-linecap:round}
+.off-illu .wifi-off path{stroke:var(--critical)} .off-illu .wifi-off circle{fill:var(--critical)}
+.off-illu .wifi-on path{stroke:var(--pass)} .off-illu .wifi-on circle{fill:var(--pass)}
+.off-illu .st-off{fill:var(--critical)} .off-illu .st-on{fill:var(--good-text)}
+.off-illu .pkt{fill:var(--pass)}
+.off-illu .server path{fill:#463a8a} .off-illu .server text{font:800 10px var(--mono);fill:#fff}
+.off-illu .db ellipse,.off-illu .db path{fill:var(--surface);stroke:#7565c2;stroke-width:1.6}
+/* front-desk race */
+.race-illu .user circle,.race-illu .user path{fill:#7565c2}
+.race-illu .req,.race-illu .res{fill:none;stroke:#9a8bd8;stroke-width:1.6;stroke-dasharray:4 4}
+.race-illu .room rect{fill:var(--surface);stroke:#463a8a;stroke-width:2}
+.race-illu .room path{fill:none;stroke:#7565c2;stroke-width:1.6;stroke-linejoin:round}
+.race-illu .room text{font:800 11px var(--mono);fill:#463a8a}
+.race-illu .bolt{fill:var(--runs);stroke:#b45309;stroke-width:1}
+.race-illu .tag text{font:800 10px var(--mono);fill:#fff}
+.race-illu .tag.ok rect{fill:var(--pass)} .race-illu .tag.ok text{fill:var(--pass-ink)}
+.race-illu .tag.ko rect{fill:var(--critical)}
+/* how-I-work cycle */
+.principles-cycle{margin:0 0 26px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:
+  radial-gradient(rgba(117,101,194,.14) 1px,transparent 1px) 0 0/16px 16px,var(--surface)}
+.principles-cycle svg{display:block;width:100%;height:auto}
+.principles-cycle .track{fill:none;stroke:#b9acec;stroke-width:2;stroke-dasharray:6 7;animation:flow 2s linear infinite}
+.principles-cycle .chev path{fill:none;stroke:#7565c2;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.principles-cycle .runner{fill:var(--pass);filter:drop-shadow(0 0 6px var(--pass))}
+.principles-cycle .node rect{fill:var(--surface);stroke:#7565c2;stroke-width:2}
+.principles-cycle .node text{font:800 13px var(--mono);fill:#7565c2}
+.principles-cycle .node .nm{font:700 15px var(--font);fill:var(--ink)}
+.principles-cycle .node.bug rect{stroke:var(--critical);fill:color-mix(in srgb,var(--critical) 8%,var(--surface))}
+.principles-cycle .node.bug text{fill:var(--critical)}
+.principles-cycle .node.pass rect{stroke:var(--pass);fill:color-mix(in srgb,var(--pass) 10%,var(--surface))}
+.principles-cycle .node.pass text{fill:var(--good-text)}
+.principles-cycle .node .nm{fill:var(--ink)}
+.principles-cycle .mid{font:700 15px var(--mono);fill:var(--ink-2)}
+.principles-cycle .mid.sub{font:500 12px var(--mono);fill:var(--muted)}
+@media (max-width:640px){ .principles-cycle{display:none} }
