@@ -38,3 +38,93 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   items.forEach((el) => io.observe(el));
 })();
+
+// v3 "test report" theme -------------------------------------------------
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero terminal: types the command, then each suite goes RUNS -> PASS.
+(() => {
+  const term = document.querySelector('.term');
+  if (!term || reduceMotion) return;
+  const cmd = term.querySelector('.t-cmd');
+  const lines = [...term.querySelectorAll('.t-line')];
+  const full = cmd.textContent;
+  cmd.textContent = '';
+  term.classList.add('typing');
+  lines.forEach((l) => l.classList.add('wait'));
+  let i = 0;
+  const type = () => {
+    if (i <= full.length) { cmd.textContent = full.slice(0, i++); setTimeout(type, 22 + Math.random() * 38); return; }
+    term.classList.remove('typing');
+    lines.forEach((l, k) => setTimeout(() => {
+      const badge = l.querySelector('.t-badge');
+      if (badge) { badge.textContent = 'RUNS'; badge.classList.add('runs'); }
+      l.classList.remove('wait');
+      if (badge) setTimeout(() => { badge.textContent = 'PASS'; badge.classList.remove('runs'); }, 380);
+    }, 250 + k * 230));
+  };
+  setTimeout(type, 700);
+})();
+
+// Section titles get a suite label: "PASS 03 · case-studies.spec".
+(() => {
+  const heads = [...document.querySelectorAll('main section:not(.band) h2[id]')];
+  const tags = heads.map((h, n) => {
+    const slug = h.textContent.trim().toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const tag = document.createElement('span');
+    tag.className = 'suite-tag';
+    tag.setAttribute('aria-hidden', 'true');
+    const fail = h.id === 'bugs-h'; // the bug section is where the tests found failures
+    if (fail) tag.classList.add('fail');
+    tag.innerHTML = `<b>${fail ? 'FAIL' : 'PASS'}</b><span class="t">${String(n + 1).padStart(2, '0')} · <i>${slug}</i>.spec${fail ? ' · 3 bugs found' : ''}</span>`;
+    h.before(tag);
+    return tag;
+  });
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const b = e.target.querySelector('b');
+    e.target.classList.add('runs'); b.textContent = 'RUNS';
+    setTimeout(() => { e.target.classList.remove('runs'); b.textContent = e.target.classList.contains('fail') ? 'FAIL' : 'PASS'; }, 650);
+    io.unobserve(e.target);
+  }), { threshold: 1 });
+  tags.forEach((t) => io.observe(t));
+})();
+
+// Project pills count up from 0 ("● 33 / 33 passing") when the card appears.
+(() => {
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  const pills = [...document.querySelectorAll('.project .pill.ok')];
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, text = el.textContent, m = text.match(/(\d+) \/ (\d+)/);
+    if (!m) return;
+    const total = +m[2], start = performance.now(), dur = 900;
+    const step = (t) => {
+      const v = Math.round(total * Math.min(1, (t - start) / dur));
+      el.textContent = text.replace(m[0], `${v} / ${total}`);
+      if (v < total) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  pills.forEach((p) => io.observe(p));
+})();
+
+// "Coverage" bar under the top bar = how far down the page you are.
+(() => {
+  const bar = document.querySelector('.coverage');
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', `${max > 0 ? (scrollY / max) * 100 : 0}%`);
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+// Footer: run time, like a test runner's summary.
+(() => {
+  const t = document.querySelector('.run-time');
+  if (t) addEventListener('load', () => { t.textContent = ` in ${(performance.now() / 1000).toFixed(2)} s`; });
+})();

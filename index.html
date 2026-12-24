@@ -13,6 +13,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
+  <div class="coverage" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <a class="brand" href="index.html"><span class="mono">RZ</span>Rim Zoghlami</a>
     <nav class="topnav" aria-label="Main">
@@ -42,22 +43,31 @@
         <a class="btn" href="https://www.linkedin.com/in/rim-zoghlami-273997190/">LinkedIn</a>
       </div>
     </div>
-    <aside class="glance" aria-label="At a glance">
-      <h2>At a glance</h2>
-      <dl>
-        <dt>Role</dt><dd>Experienced QA Engineer / Test &amp; Validation</dd>
-        <dt>Scope</dt><dd>Web · Android · industrial systems</dd>
-        <dt>Domains</dt><dd>Hospitality · Energy: Smart Metering &amp; PLC networks · Streaming</dd>
-        <dt>Certified</dt><dd>ISTQB Foundation · A4Q Selenium · Scrum Master</dd>
-        <dt>Languages</dt><dd>French C1 · English B2</dd>
-        <dt>Location</dt><dd>Tunisia · open to on-site or remote roles</dd>
-        <dt>Stack</dt>
-        <dd class="badges">
-          <span class="badge">Cypress</span><span class="badge">Appium</span><span class="badge">Postman</span>
-          <span class="badge">Selenium</span><span class="badge">Robot Framework</span><span class="badge">Python</span><span class="badge">JavaScript</span>
-        </dd>
-      </dl>
+    <aside class="term" aria-label="Portfolio test run: 7 suites passed">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/rim-zoghlami · qa run</span></div>
+      <div class="term-body">
+        <div class="t-cmdline"><span class="t-prompt">$</span> <span class="t-cmd">npx qa run --candidate "Rim Zoghlami"</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">strategy/<b>risk-based</b>.spec</span><span class="t-n">✓</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">api/<b>postman-newman</b>.spec</span><span class="t-n">33 ✓</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">web/<b>cypress-e2e</b>.spec</span><span class="t-n">11 ✓</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">mobile/<b>appium-real-device</b>.spec</span><span class="t-n">8 ✓</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">security/<b>bdd-owasp</b>.spec</span><span class="t-n">21 ✓</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">ui-api/<b>robot-framework</b>.spec</span><span class="t-n">11 ✓</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">energy/<b>smart-metering-plc</b>.spec</span><span class="t-n">30 ✓</span></div>
+        <div class="t-line t-sum t-first"><span><b>Suites:</b> <em>7 passed</em>, 7 total</span></div>
+        <div class="t-line t-sum"><span><b>Status:</b> open to QA roles · on-site or remote<span class="t-caret" aria-hidden="true">▌</span></span></div>
+      </div>
     </aside>
+  </div>
+  <div class="wrap">
+    <dl class="env" aria-label="At a glance">
+      <div><dt>role</dt><dd>Experienced QA Engineer / Test &amp; Validation</dd></div>
+      <div><dt>scope</dt><dd>Web · Android · industrial systems</dd></div>
+      <div><dt>domains</dt><dd>Hospitality · Energy: Smart Metering &amp; PLC networks · Streaming</dd></div>
+      <div><dt>certified</dt><dd>ISTQB Foundation · A4Q Selenium · Scrum Master</dd></div>
+      <div><dt>languages</dt><dd>French C1 · English B2</dd></div>
+      <div><dt>location</dt><dd>Tunisia · open to on-site or remote roles</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -139,6 +149,7 @@
         <div>
           <h3>Any visitor can read a guest's email and phone, without logging in</h3>
           <p>The message API returns the guest's name, email and phone to a request with no session. Ids appear sequential, so every guest's details can be collected by counting from 1: a personal-data leak.</p>
+          <code class="assert"><b>✕</b> expected GET /message/{id} without login → <i>401</i>, received <u>200 + guest data</u></code>
           <span class="fixed">◉ Open · automated as a BDD security scenario</span>
         </div>
       </article>
@@ -147,6 +158,7 @@
         <div>
           <h3>A booking ends before it starts, at a negative price</h3>
           <p>The booking API stores a stay whose check-out is 9 days before the check-in, priced at −500, and answers 200 OK. Invoicing and occupancy then work on impossible data.</p>
+          <code class="assert"><b>✕</b> expected checkout &gt; checkin and price &gt; 0 → <i>400</i>, received <u>200 OK</u></code>
           <span class="fixed">◉ Open · reproduced through the API, test data cleaned up</span>
         </div>
       </article>
@@ -155,6 +167,7 @@
         <div>
           <h3>The admin session is weakly protected</h3>
           <p>The session cookie has no HttpOnly, Secure or SameSite flag, and repeated wrong passwords on the admin account are never throttled or locked.</p>
+          <code class="assert"><b>✕</b> expected cookie flags <i>HttpOnly · Secure · SameSite</i>, received <u>none</u></code>
           <span class="fixed">◉ Open · cookie flags checked automatically</span>
         </div>
       </article>
@@ -292,7 +305,7 @@
 
 </main>
 
-<footer><div class="wrap"><span>© 2026 Rim Zoghlami</span><span>Static site · HTML &amp; CSS · hosted on GitHub Pages</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Rim Zoghlami</span><span class="run-sum"><b>✓</b> Run complete<span class="run-time"></span> · static site on GitHub Pages</span></div></footer>
 <script src="assets/site.js"></script>
 </body>
 </html>
