@@ -29,7 +29,7 @@ ISTQB Foundation · A4Q Selenium Tester (90 %) · Scrum Master
 | [smart-metering-plc-tests](https://github.com/rym-zoghlami/smart-metering-plc-tests) | Robot Framework + Pytest | Energy domain: my own PLC mesh simulator, noise sweep, topology changes, CRC and index checks, mutation check |
 | [robot-framework-tests](https://github.com/rym-zoghlami/robot-framework-tests) | Robot Framework + Selenium + Requests | UI, API and cross-layer price checks on a hotel site, page objects, data-driven boundary tests |
 | [bdd-security-tests](https://github.com/rym-zoghlami/bdd-security-tests) | Cucumber (Gherkin) | BDD functional scenarios + OWASP-based security checks, 7 real findings tracked as `@known-issue` |
-| appium-mobile-tests *(coming soon)* | Appium + WebdriverIO (Android) | Page objects, accessibility-id selectors, interruption test, screenshot on failure |
+| [appium-mobile-tests](https://github.com/rym-zoghlami/appium-mobile-tests) | Appium + WebdriverIO (Android) | Page objects, accessibility-id selectors, interruption test, screenshot on failure |
 | [sauce-demo-python](https://github.com/rym-zoghlami/sauce-demo-python) | Selenium + Pytest | Page objects, HTML report |
 
 Each one runs in **GitHub Actions**.
