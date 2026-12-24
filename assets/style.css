@@ -502,3 +502,9 @@ footer a{color:#a9c8ff}
 .assert i{font-style:normal;color:var(--good-text);font-weight:700}
 .assert u{text-decoration:none;color:var(--critical);font-weight:700}
 .suite-tag.fail b{background:var(--critical);color:#fff}
+/* v3.1 palette alignment: lavender + PASS green, no leftover teal */
+.band .btn.primary{background:var(--pass);border-color:var(--pass);color:var(--pass-ink)}
+.band .btn.primary:hover{filter:brightness(1.08);color:var(--pass-ink)}
+.brand .mono{background:linear-gradient(135deg,#c4b2ff,var(--pass));color:#1b1338;font-family:var(--mono)}
+.bug .fixed{color:#b45309}
+@media (prefers-color-scheme: dark){ .bug .fixed{color:#f2c14e} }
