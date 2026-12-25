@@ -568,11 +568,31 @@ footer a{color:#a9c8ff}
 .principles-cycle .node rect{fill:var(--surface);stroke:#7565c2;stroke-width:2}
 .principles-cycle .node text{font:800 13px var(--mono);fill:#7565c2}
 .principles-cycle .node .nm{font:700 15px var(--font);fill:var(--ink)}
-.principles-cycle .node.bug rect{stroke:var(--critical);fill:color-mix(in srgb,var(--critical) 8%,var(--surface))}
-.principles-cycle .node.bug text{fill:var(--critical)}
-.principles-cycle .node.pass rect{stroke:var(--pass);fill:color-mix(in srgb,var(--pass) 10%,var(--surface))}
-.principles-cycle .node.pass text{fill:var(--good-text)}
+.principles-cycle .node.is-bug rect{stroke:var(--critical);fill:color-mix(in srgb,var(--critical) 8%,var(--surface))}
+.principles-cycle .node.is-bug text{fill:var(--critical)}
+.principles-cycle .node.is-pass rect{stroke:var(--pass);fill:color-mix(in srgb,var(--pass) 10%,var(--surface))}
+.principles-cycle .node.is-pass text{fill:var(--good-text)}
 .principles-cycle .node .nm{fill:var(--ink)}
 .principles-cycle .mid{font:700 15px var(--mono);fill:var(--ink-2)}
 .principles-cycle .mid.sub{font:500 12px var(--mono);fill:var(--muted)}
 @media (max-width:640px){ .principles-cycle{display:none} }
+/* how I work v2: cycle + synced steps */
+.principles-cycle .node rect,.principles-cycle .node text{transition:fill .3s,stroke .3s}
+.principles-cycle .node.on rect{fill:#7565c2;stroke:#7565c2}
+.principles-cycle .node.on text,.principles-cycle .node.on .nm{fill:#fff}
+.principles-cycle .node.is-bug.on rect{fill:var(--critical);stroke:var(--critical)}
+.principles-cycle .node.is-pass.on rect{fill:var(--pass);stroke:var(--pass)}
+.principles-cycle .node.is-pass.on text,.principles-cycle .node.is-pass.on .nm{fill:var(--pass-ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:none}
+.step{--c:#7565c2;display:flex;gap:14px;align-items:flex-start;padding:18px 18px 18px 16px;border:1px solid var(--line);border-left:3px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:12px;background:var(--surface);transition:border-color .3s,box-shadow .3s,transform .3s}
+.step.is-bug{--c:var(--critical)} .step.is-pass{--c:var(--pass)}
+.step .n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:800 .8rem var(--mono);color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));transition:background .3s,color .3s}
+.step h3{margin:2px 0 4px;font-size:1rem}
+.step p{margin:0;color:var(--ink-2);font-size:.92rem}
+.step.on{border-color:var(--c);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-3px)}
+.step.on .n{background:var(--c);color:#fff}
+.step.is-pass.on .n{color:var(--pass-ink)}
+.ai-note{margin:18px 0 0;padding:14px 18px;border:1px dashed #b9acec;border-radius:12px;background:color-mix(in srgb,#c4b2ff 10%,var(--surface));color:var(--ink-2);font-size:.94rem}
+.ai-note b{color:var(--ink)}
+@media (max-width:960px){ .steps{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){ .steps{grid-template-columns:1fr} }

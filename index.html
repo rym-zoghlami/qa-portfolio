@@ -316,32 +316,33 @@
   </div>
 </section>
 
-<section aria-labelledby="how-h">
+<section id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="section-head"><div><h2 id="how-h">How I work</h2><p>Six habits behind every project above.</p></div></div>
-    <div class="principles-cycle" aria-hidden="true">
-      <svg viewBox="0 0 1000 220">
+    <div class="section-head"><div><h2 id="how-h">How I work</h2><p>One loop, every feature, every release. The green dot shows where each habit fits.</p></div></div>
+    <div class="principles-cycle">
+      <svg viewBox="0 0 1000 220" aria-hidden="true">
         <path class="track" d="M130 40 H870 A70 70 0 0 1 870 180 H130 A70 70 0 0 1 130 40 Z"/>
         <g class="chev"><path d="M370 33 l9 7 l-9 7"/><path d="M620 33 l9 7 l-9 7"/><path d="M933 105 l7 9 l7 -9"/><path d="M630 173 l-9 7 l9 7"/><path d="M380 173 l-9 7 l9 7"/><path d="M53 115 l7 -9 l7 9"/></g>
-        <circle class="runner" r="7"><animateMotion dur="9s" repeatCount="indefinite" path="M130 40 H870 A70 70 0 0 1 870 180 H130 A70 70 0 0 1 130 40 Z"/></circle>
-        <g class="node" transform="translate(250 40)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">01</text><text class="nm" x="-28" y="5">Risk first</text></g>
-        <g class="node" transform="translate(500 40)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">02</text><text class="nm" x="-28" y="5">Test layers</text></g>
-        <g class="node" transform="translate(750 40)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">03</text><text class="nm" x="-28" y="5">Evidence</text></g>
-        <g class="node bug" transform="translate(750 180)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">✕</text><text class="nm" x="-28" y="5">Bug filed</text></g>
-        <g class="node" transform="translate(500 180)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">05</text><text class="nm" x="-28" y="5">Retest</text></g>
-        <g class="node pass" transform="translate(250 180)"><rect x="-78" y="-20" width="156" height="40" rx="20"/><text x="-56" y="5">✓</text><text class="nm" x="-28" y="5">Validated</text></g>
+        <circle class="runner" r="7" cx="130" cy="40"/>
+        <g class="node" data-step="1" transform="translate(250 40)"><rect x="-80" y="-21" width="160" height="42" rx="21"/><text x="-58" y="5">01</text><text class="nm" x="-30" y="5">Risk first</text></g>
+        <g class="node" data-step="2" transform="translate(500 40)"><rect x="-80" y="-21" width="160" height="42" rx="21"/><text x="-58" y="5">02</text><text class="nm" x="-30" y="5">Every layer</text></g>
+        <g class="node" data-step="3" transform="translate(750 40)"><rect x="-80" y="-21" width="160" height="42" rx="21"/><text x="-58" y="5">03</text><text class="nm" x="-30" y="5">Evidence</text></g>
+        <g class="node is-bug" data-step="4" transform="translate(750 180)"><rect x="-80" y="-21" width="160" height="42" rx="21"/><text x="-58" y="5">✕</text><text class="nm" x="-30" y="5">Bug filed</text></g>
+        <g class="node" data-step="5" transform="translate(500 180)"><rect x="-80" y="-21" width="160" height="42" rx="21"/><text x="-58" y="5">05</text><text class="nm" x="-30" y="5">Retest</text></g>
+        <g class="node is-pass" data-step="6" transform="translate(250 180)"><rect x="-80" y="-21" width="160" height="42" rx="21"/><text x="-58" y="5">✓</text><text class="nm" x="-30" y="5">Validated</text></g>
         <text class="mid" x="500" y="106" text-anchor="middle">every feature · every release</text>
         <text class="mid sub" x="500" y="128" text-anchor="middle">↺ the loop restarts at the next release</text>
       </svg>
     </div>
-    <div class="principles">
-      <div class="principle"><span class="n">01</span><h3>Risk first</h3><p>I rank what can hurt users or the business, and test that first and deepest.</p></div>
-      <div class="principle"><span class="n">02</span><h3>Check every layer</h3><p>UI, API and data. "The screen says OK" is not proof.</p></div>
-      <div class="principle"><span class="n">03</span><h3>Bugs devs can act on</h3><p>Steps, expected vs actual, evidence, Front/Back label, and the root cause when I can find it.</p></div>
-      <div class="principle"><span class="n">04</span><h3>Own test data</h3><p>Tests create their own data and never depend on shared records.</p></div>
-      <div class="principle"><span class="n">05</span><h3>Retest with evidence</h3><p>A bug is closed only after a retest on the new build, with proof.</p></div>
-      <div class="principle"><span class="n">06</span><h3>AI-assisted, human-owned</h3><p>I use AI assistants to draft cases, read logs and script checks. I review every result and own the conclusions.</p></div>
-    </div>
+    <ol class="steps">
+      <li class="step" data-step="1"><span class="n">01</span><div><h3>Risk first</h3><p>I rank what can hurt users or the business, and test that first and deepest. What is not covered is said out loud.</p></div></li>
+      <li class="step" data-step="2"><span class="n">02</span><div><h3>Check every layer</h3><p>UI, API and data. "The screen says OK" is not proof. Tests create their own data and never depend on shared records.</p></div></li>
+      <li class="step" data-step="3"><span class="n">03</span><div><h3>Keep the evidence</h3><p>Screenshots, API responses, logs and local storage, captured while testing so any result can be replayed.</p></div></li>
+      <li class="step is-bug" data-step="4"><span class="n">✕</span><div><h3>Bugs devs can act on</h3><p>Steps, expected vs actual, evidence, Front/Back label, and the root cause when I can find it.</p></div></li>
+      <li class="step" data-step="5"><span class="n">05</span><div><h3>Retest with proof</h3><p>On the build or branch the developer names, with the same data and steps as the original report.</p></div></li>
+      <li class="step is-pass" data-step="6"><span class="n">✓</span><div><h3>Validated, not "done"</h3><p>A bug is closed only after a passing retest, with proof attached. Then the loop starts again.</p></div></li>
+    </ol>
+    <p class="ai-note"><b>AI-assisted, human-owned.</b> I use AI assistants to draft cases, read logs and script checks. I review every result and own the conclusions.</p>
   </div>
 </section>
 

@@ -131,3 +131,39 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
 // Illustrations: stop SVG (SMIL) motion when the user asked for less motion.
 if (reduceMotion) document.querySelectorAll('.illu svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
+
+// How I work: the green dot runs around the loop and lights the matching step card.
+(() => {
+  const svg = document.querySelector('.principles-cycle svg');
+  if (!svg) return;
+  const track = svg.querySelector('.track'), dot = svg.querySelector('.runner');
+  const nodes = [...svg.querySelectorAll('.node')];
+  const steps = [...document.querySelectorAll('.step')];
+  const light = (n) => {
+    nodes.forEach((g) => g.classList.toggle('on', g.dataset.step === n));
+    steps.forEach((c) => c.classList.toggle('on', c.dataset.step === n));
+  };
+  // hover / focus on a card lights its node, even with reduced motion
+  let hover = null;
+  steps.forEach((c) => {
+    c.addEventListener('mouseenter', () => { hover = c.dataset.step; light(hover); });
+    c.addEventListener('mouseleave', () => { hover = null; light(null); });
+  });
+  if (reduceMotion) { dot.style.display = 'none'; return; }
+  const L = track.getTotalLength(), period = 12000;
+  const pos = nodes.map((g) => { const m = g.transform.baseVal.consolidate().matrix; return { x: m.e, y: m.f, n: g.dataset.step }; });
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(svg);
+  const tick = (t) => {
+    if (visible) {
+      const p = track.getPointAtLength(((t % period) / period) * L);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      if (!hover) {
+        const near = pos.find((q) => Math.abs(q.x - p.x) < 80 && Math.abs(q.y - p.y) < 6);
+        light(near ? near.n : null);
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
