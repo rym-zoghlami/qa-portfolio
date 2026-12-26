@@ -30,6 +30,7 @@ ISTQB Foundation · A4Q Selenium Tester (90 %) · Scrum Master
 | [robot-framework-tests](https://github.com/rym-zoghlami/robot-framework-tests) | Robot Framework + Selenium + Requests | UI, API and cross-layer price checks on a hotel site, page objects, data-driven boundary tests |
 | [bdd-security-tests](https://github.com/rym-zoghlami/bdd-security-tests) | Cucumber (Gherkin) | BDD functional scenarios + OWASP-based security checks, 7 real findings tracked as `@known-issue` |
 | [appium-mobile-tests](https://github.com/rym-zoghlami/appium-mobile-tests) | Appium + WebdriverIO (Android) | Page objects, accessibility-id selectors, interruption test, screenshot on failure |
+| [playwright-e2e-tests](https://github.com/rym-zoghlami/playwright-e2e-tests) | Playwright + TypeScript + Docker | IoT platform (ThingsBoard): smart-meter telemetry, threshold alarms, API → UI checks, known issue tracked as expected failure |
 | [sauce-demo-python](https://github.com/rym-zoghlami/sauce-demo-python) | Selenium + Pytest | Page objects, HTML report |
 
 Each one runs in **GitHub Actions**.
@@ -42,4 +43,4 @@ Each one runs in **GitHub Actions**.
 - **AI-assisted QA.** I use AI assistants (Claude Code) to draft test cases from specs, analyse logs and API responses, and script repetitive checks. I review every result and own the conclusions.
 
 ## Tools
-Cypress · Selenium WebDriver · Robot Framework · Appium / WebdriverIO · Postman / Newman · Python · JavaScript · SQL · Git / GitHub · Jenkins · GitHub Actions · Jira · ClickUp · TestLink · Confluence · adb / Android tooling
+Playwright · Cypress · Selenium WebDriver · Robot Framework · Appium / WebdriverIO · Postman / Newman · Python · JavaScript · TypeScript · SQL · Git / GitHub · Docker · Jenkins · GitHub Actions · Jira · ClickUp · TestLink · Confluence · adb / Android tooling

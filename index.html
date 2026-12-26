@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rim Zoghlami – QA Engineer Portfolio</title>
-<meta name="description" content="QA Engineer portfolio: risk-based, exploratory and API testing, web and mobile automation (Cypress, Appium, Postman, Selenium, Robot Framework).">
+<meta name="description" content="QA Engineer portfolio: risk-based, exploratory and API testing, web, mobile and IoT automation (Playwright, Cypress, Appium, Postman, Selenium, Robot Framework).">
 <meta property="og:title" content="Rim Zoghlami – QA Engineer Portfolio">
 <meta property="og:description" content="Case studies, bug reports and runnable test automation projects.">
 <link rel="stylesheet" href="assets/style.css">
@@ -43,7 +43,7 @@
         <a class="btn" href="https://www.linkedin.com/in/rim-zoghlami-273997190/">LinkedIn</a>
       </div>
     </div>
-    <aside class="term" aria-label="Portfolio test run: 7 suites passed">
+    <aside class="term" aria-label="Portfolio test run: 8 suites passed">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/rim-zoghlami · qa run</span></div>
       <div class="term-body">
         <div class="t-cmdline"><span class="t-prompt">$</span> <span class="t-cmd">npx qa run --candidate "Rim Zoghlami"</span></div>
@@ -54,7 +54,8 @@
         <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">security/<b>bdd-owasp</b>.spec</span><span class="t-n">21 ✓</span></div>
         <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">ui-api/<b>robot-framework</b>.spec</span><span class="t-n">11 ✓</span></div>
         <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">energy/<b>smart-metering-plc</b>.spec</span><span class="t-n">30 ✓</span></div>
-        <div class="t-line t-sum t-first"><span><b>Suites:</b> <em>7 passed</em>, 7 total</span></div>
+        <div class="t-line"><span class="t-badge">PASS</span><span class="t-name">iot/<b>playwright-thingsboard</b>.spec</span><span class="t-n">14 ✓</span></div>
+        <div class="t-line t-sum t-first"><span><b>Suites:</b> <em>8 passed</em>, 8 total</span></div>
         <div class="t-line t-sum"><span><b>Status:</b> open to QA roles · on-site or remote<span class="t-caret" aria-hidden="true">▌</span></span></div>
       </div>
     </aside>
@@ -247,7 +248,7 @@
     <div class="section-head">
       <div>
         <h2 id="auto-h">Automation projects</h2>
-        <p>Six repositories, built on public demo apps so anyone can clone and run them. Each one runs in GitHub Actions.</p>
+        <p>Seven repositories, built on public demo apps and open-source platforms so anyone can clone and run them. Each one runs in GitHub Actions.</p>
       </div>
       <a class="btn" href="https://github.com/rym-zoghlami">All repositories</a>
     </div>
@@ -312,6 +313,16 @@
         </ul>
         <div class="status"><span class="pill ok">● 30 / 30 passing</span><a href="https://github.com/rym-zoghlami/smart-metering-plc-tests">Code →</a></div>
       </article>
+      <article class="project">
+        <h3>IoT E2E</h3>
+        <p class="stack">Playwright · TypeScript · Docker</p>
+        <ul>
+          <li>Smart-meter data on ThingsBoard, an open-source IoT platform</li>
+          <li>API + UI: telemetry, threshold alarms, API → UI checks</li>
+          <li>Platform runs in Docker, locally and in CI</li>
+        </ul>
+        <div class="status"><span class="pill ok">● 14 / 14 passing · 1 known issue</span><a href="https://github.com/rym-zoghlami/playwright-e2e-tests">Code →</a></div>
+      </article>
     </div>
   </div>
 </section>
@@ -368,7 +379,7 @@
       </ul>
       <h3 style="margin:28px 0 14px;font-size:1.05rem">Tools</h3>
       <div class="tools">
-        <span>Cypress</span><span>Selenium</span><span>Robot Framework</span><span>Appium</span><span>WebdriverIO</span><span>Postman</span><span>Newman</span><span>Python</span><span>JavaScript</span><span>SQL</span><span>Git</span><span>GitHub Actions</span><span>Jenkins</span><span>Jira</span><span>ClickUp</span><span>TestLink</span><span>adb</span>
+        <span>Playwright</span><span>Cypress</span><span>Selenium</span><span>Robot Framework</span><span>Appium</span><span>WebdriverIO</span><span>Postman</span><span>Newman</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Git</span><span>Docker</span><span>GitHub Actions</span><span>Jenkins</span><span>Jira</span><span>ClickUp</span><span>TestLink</span><span>adb</span>
       </div>
     </div>
   </div>
