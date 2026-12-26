@@ -109,8 +109,27 @@
       <li><strong>Data integrity</strong>: CRC on frames, an energy index that must never go down, duplicates stored once</li>
       <li>A <strong>mutation check</strong>: break a safety rule on purpose, and the tests must fail</li>
     </ul>
+
+    <h3>The bench configurator, rebuilt</h3>
+    <p>The project also has a desktop app in Python/Qt, inspired by the bench tool from my internship and written from scratch on a generic model. You wire LISNs and programmable attenuators on screen to build PLC levels, plug the data concentrator phases and the meter rows, inject white, narrowband or impulsive noise, then read the SNR and packet error rate of each row. Wiring rules are checked live: two phases wired together is flagged as a short-circuit risk and the configuration cannot be applied.</p>
+    <figure class="shot">
+      <a href="../assets/img/bench-diagram.png"><img src="../assets/img/bench-diagram.png" alt="Bench diagram: mains bar, isolation transformers, LISN1 to LISN6, attenuators of 6, 6 and 8 dB between them, the data concentrator on LISN1 and four meter rows grouped in PLC levels 1 to 3" loading="lazy" width="2102" height="516"></a>
+      <figcaption>Bus topology with 3 PLC levels: each attenuator crossed adds a level. The far row sits behind 20 dB, next to injected white noise, and loses most of its frames (red).</figcaption>
+    </figure>
+    <div class="shot-pair">
+      <figure class="shot">
+        <a href="../assets/img/bench-measure.png"><img src="../assets/img/bench-measure.png" alt="Measure tab: ping campaign table with loss, SNR, expected and measured packet error rate per row, and the PER-versus-SNR curve of the far row" loading="lazy" width="470" height="788"></a>
+        <figcaption>Ping campaign: measured PER matches the expected one. Below, the PER-vs-SNR curve of the far row.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/bench-scenario-chart.png"><img src="../assets/img/bench-scenario-chart.png" alt="Scenario tab: one attenuator steps from 6 to 18 dB and back; packet error rate over time for each meter row" loading="lazy" width="470" height="788"></a>
+        <figcaption>Attenuation scenario: one attenuator steps up and back down, like a sudden loss change in the field. The rows behind it degrade, then recover.</figcaption>
+      </figure>
+    </div>
+    <p>The logic has no Qt in it, so every rule is unit-tested, and the window itself is tested headless in CI.</p>
+
     <div class="kpis">
-      <div class="kpi"><b>30</b><span>automated tests (15 Robot + 15 Pytest), all passing</span></div>
+      <div class="kpi"><b>61</b><span>automated tests (15 Robot + 46 Pytest), all passing</span></div>
       <div class="kpi"><b>3 / 3</b><span>mutants caught by the tests</span></div>
       <div class="kpi"><b>16</b><span>documented test cases, 14 automated</span></div>
     </div>

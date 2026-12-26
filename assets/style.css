@@ -596,3 +596,11 @@ footer a{color:#a9c8ff}
 .ai-note b{color:var(--ink)}
 @media (max-width:960px){ .steps{grid-template-columns:1fr 1fr} }
 @media (max-width:640px){ .steps{grid-template-columns:1fr} }
+
+/* screenshots in case studies */
+.shot{margin:24px 0;border:1px solid var(--line,#e5e7eb);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(30,20,60,.08)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;font-size:.88rem;color:var(--muted,#6b7280);border-top:1px solid var(--line,#e5e7eb)}
+.shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shot-pair .shot{margin:0 0 24px}
+@media (max-width:640px){.shot-pair{grid-template-columns:1fr}}
